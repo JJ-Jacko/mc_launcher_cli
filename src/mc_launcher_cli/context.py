@@ -1,4 +1,5 @@
 import os
+from importlib import metadata
 from pathlib import Path
 
 from mc_launcher_cli.other import load_config
@@ -24,6 +25,7 @@ class MC_RESOURCE:
 
 
 # Initialization
+VERSION = metadata.version("mc_launcher_cli")
 CONFIG = load_config(CONFIG_FILE)
 
 class PROJECT_DATA:

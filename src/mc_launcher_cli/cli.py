@@ -1,8 +1,8 @@
 """The Minecraft launcher based on CLI"""
 
 import argparse
-from importlib import metadata
 
+from mc_launcher_cli import context
 from mc_launcher_cli.env import init_project_data
 from mc_launcher_cli.env import get_javas
 from mc_launcher_cli.env import get_minecrafts
@@ -35,7 +35,7 @@ def create_parser():
     parser.add_argument(
         "-v", "--version",
         action="version",
-        version=f"%(prog)s {metadata.version('mc_launcher_cli')}",
+        version=f"%(prog)s {context.VERSION}",
     )
     parser.set_defaults(parser_help=parser)
     parser_commands = parser.add_subparsers(dest="command")
