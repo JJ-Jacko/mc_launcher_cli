@@ -7,12 +7,26 @@ from mc_launcher_cli import context
 
 
 helping_message_global_help = "show this help message and exit"
-sections_target = ("Options:", "Commands:", "Actions:", "Arguments:")
+sections_helping_message_target = ("Options:", "Commands:", "Actions:", "Arguments:")
 sections_java_table_target = ("VERSION", "IMPLEMENTOR", "OS_ARCH", "HOME")
 sections_instance_table_target = ("ID", "VERSION", "HOME")
 
 
-class TestCLI(TestCase):    
+class TestCLI(TestCase):   
+    def check_section_heading_order(
+            self,
+            stdout: str,
+            sections_target: Tuple[str, ...]
+    ):
+        sections_present = [section for section in sections_target if section in stdout]
+
+        for previous, current in zip(sections_present[:-1], sections_present[1:]):
+            self.assertLess(
+                stdout.index(previous),
+                stdout.index(current),
+                f"`{previous}` should appear before `{current}`",
+            )
+     
     def check_helping_message_common(
             self,
             command_run: List[str],
@@ -50,13 +64,7 @@ class TestCLI(TestCase):
             self.assertIn("Arguments:", res.stdout)
 
         # Check section heading order
-        sections_present = [section for section in sections_target if section in res.stdout]
-        for previous, current in zip(sections_present[:-1], sections_present[1:]):
-            self.assertLess(
-                res.stdout.index(previous),
-                res.stdout.index(current),
-                f"`{previous}` should appear before `{current}`",
-            )
+        self.check_section_heading_order(res.stdout, sections_helping_message_target)
 
         # Check expected content in each help section
         if messages_option:
@@ -179,13 +187,7 @@ class TestCLI(TestCase):
         self.assertEqual(res.returncode, 0)
 
         # Check section heading order
-        sections_present = [section for section in sections_target if section in res.stdout]
-        for previous, current in zip(sections_present[:-1], sections_present[1:]):
-            self.assertLess(
-                res.stdout.index(previous),
-                res.stdout.index(current),
-                f"`{previous}` should appear before `{current}`",
-            )
+        self.check_section_heading_order(res.stdout, sections_target)
         
     def test_print_table_command_java_action_list(self):
         self.check_print_table_common(
