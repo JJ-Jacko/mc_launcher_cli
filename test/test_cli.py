@@ -1,5 +1,6 @@
 import subprocess
 from typing import List
+from typing import Tuple
 from unittest import TestCase
 
 from mc_launcher_cli import context
@@ -7,6 +8,8 @@ from mc_launcher_cli import context
 
 helping_message_global_help = "show this help message and exit"
 sections_target = ("Options:", "Commands:", "Actions:", "Arguments:")
+sections_java_table_target = ("VERSION", "IMPLEMENTOR", "OS_ARCH", "HOME")
+sections_instance_table_target = ("ID", "VERSION", "HOME")
 
 
 class TestCLI(TestCase):    
@@ -159,3 +162,39 @@ class TestCLI(TestCase):
 
         self.assertEqual(res.returncode, 0)
         self.assertIn(f"mcl {context.VERSION}", res.stdout)
+
+    def check_print_table_common(
+            self,
+            command_run: List[str],
+            sections_target: Tuple[str, ...]
+    ):
+        # Execute command and gather information
+        res = subprocess.run(
+            command_run,
+            capture_output=True,
+            text=True,
+        )
+
+        # Check exit code
+        self.assertEqual(res.returncode, 0)
+
+        # Check section heading order
+        sections_present = [section for section in sections_target if section in res.stdout]
+        for previous, current in zip(sections_present[:-1], sections_present[1:]):
+            self.assertLess(
+                res.stdout.index(previous),
+                res.stdout.index(current),
+                f"`{previous}` should appear before `{current}`",
+            )
+        
+    def test_print_table_command_java_action_list(self):
+        self.check_print_table_common(
+            command_run=["mcl", "java", "list"],
+            sections_target=sections_java_table_target
+        )
+
+    def test_print_table_command_instance_action_list(self):
+        self.check_print_table_common(
+            command_run=["mcl", "instance", "list"],
+            sections_target=sections_instance_table_target
+        )
