@@ -23,6 +23,33 @@ class MC_RESOURCE:
 
     VERSIONS = DIR / "versions"
 
+# Other
+class HELPING_MESSAGE:
+    class ROOT:
+        DESCRIPTION = "The Minecraft launcher based on CLI"
+
+        class OPTION:
+            VERSION = "show program's version number and exit"
+            HELP = "show this help message and exit"
+
+    class JAVA:
+        DESCRIPTION = "Manage Java runtime"
+
+        class ACTION:
+            LIST = "List Java runtime"
+
+    class INSTANCE:
+        DESCRIPTION = "Manage Minecraft instances"
+
+        class ACTION:
+            LIST = "List Minecraft instances"
+            LAUNCH = "Launch a Minecraft instance"
+            REMOVE = "Remove a Minecraft instance"
+            INSTALL = "Install a Minecraft version"
+
+        class ARGUMENT:
+            INSTANCE_ID = "Minecraft instance ID"
+            VERSION_ID = "Minecraft version ID"
 
 # Initialization
 VERSION = metadata.version("mc_launcher_cli")

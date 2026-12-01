@@ -6,7 +6,6 @@ from unittest import TestCase
 from mc_launcher_cli import context
 
 
-helping_message_global_help = "show this help message and exit"
 sections_helping_message_target = ("Options:", "Commands:", "Actions:", "Arguments:")
 sections_java_table_target = ("VERSION", "IMPLEMENTOR", "OS_ARCH", "HOME")
 sections_instance_table_target = ("ID", "VERSION", "HOME")
@@ -84,14 +83,14 @@ class TestCLI(TestCase):
         self.check_helping_message_common(
             command_run=["mcl", "-h"],
             line_usage="Usage: mcl [OPTIONS] <COMMAND>",
-            line_description="The Minecraft launcher based on CLI",
+            line_description=context.HELPING_MESSAGE.ROOT.DESCRIPTION,
             messages_option=[
-                helping_message_global_help,
-                "show program's version number and exit"
+                context.HELPING_MESSAGE.ROOT.OPTION.HELP,
+                context.HELPING_MESSAGE.ROOT.OPTION.VERSION
             ],
             messages_command=[
-                "Manage Java runtime",
-                "Manage Minecraft instances"
+                context.HELPING_MESSAGE.JAVA.DESCRIPTION,
+                context.HELPING_MESSAGE.INSTANCE.DESCRIPTION
             ]
         )
 
@@ -99,30 +98,30 @@ class TestCLI(TestCase):
         self.check_helping_message_common(
             command_run=["mcl", "java", "-h"],
             line_usage="Usage: mcl java [OPTIONS] <ACTION>",
-            line_description="Manage Java runtime",
-            messages_option=[helping_message_global_help],
-            messages_action=["List Java runtime"]
+            line_description=context.HELPING_MESSAGE.JAVA.DESCRIPTION,
+            messages_option=[context.HELPING_MESSAGE.ROOT.OPTION.HELP],
+            messages_action=[context.HELPING_MESSAGE.JAVA.ACTION.LIST]
         )
 
     def test_helping_message_command_java_action_list(self):
         self.check_helping_message_common(
             command_run=["mcl", "java", "list", "-h"],
             line_usage="Usage: mcl java list [OPTIONS]",
-            line_description="List Java runtime",
-            messages_option=[helping_message_global_help]
+            line_description=context.HELPING_MESSAGE.JAVA.ACTION.LIST,
+            messages_option=[context.HELPING_MESSAGE.ROOT.OPTION.HELP]
         )
 
     def test_helping_message_command_instance(self):
         self.check_helping_message_common(
             command_run=["mcl", "instance", "-h"],
             line_usage="Usage: mcl instance [OPTIONS] <ACTION>",
-            line_description="Manage Minecraft instances",
-            messages_option=[helping_message_global_help],
+            line_description=context.HELPING_MESSAGE.INSTANCE.DESCRIPTION,
+            messages_option=[context.HELPING_MESSAGE.ROOT.OPTION.HELP],
             messages_action=[
-                "List Minecraft instances",
-                "Launch a Minecraft instance",
-                "Remove a Minecraft instance",
-                "Install a Minecraft version",
+                context.HELPING_MESSAGE.INSTANCE.ACTION.LIST,
+                context.HELPING_MESSAGE.INSTANCE.ACTION.LAUNCH,
+                context.HELPING_MESSAGE.INSTANCE.ACTION.REMOVE,
+                context.HELPING_MESSAGE.INSTANCE.ACTION.INSTALL,
             ]
         )
 
@@ -130,35 +129,35 @@ class TestCLI(TestCase):
         self.check_helping_message_common(
             command_run=["mcl", "instance", "list", "-h"],
             line_usage="Usage: mcl instance list [OPTIONS]",
-            line_description="List Minecraft instances",
-            messages_option=[helping_message_global_help]
+            line_description=context.HELPING_MESSAGE.INSTANCE.ACTION.LIST,
+            messages_option=[context.HELPING_MESSAGE.ROOT.OPTION.HELP]
         )
 
     def test_helping_message_command_instance_action_launch(self):
         self.check_helping_message_common(
             command_run=["mcl", "instance", "launch", "-h"],
             line_usage="Usage: mcl instance launch [OPTIONS] <INSTANCE_ID>",
-            line_description="Launch a Minecraft instance",
-            messages_option=[helping_message_global_help],
-            messages_argument=["Minecraft instance ID"]
+            line_description=context.HELPING_MESSAGE.INSTANCE.ACTION.LAUNCH,
+            messages_option=[context.HELPING_MESSAGE.ROOT.OPTION.HELP],
+            messages_argument=[context.HELPING_MESSAGE.INSTANCE.ARGUMENT.INSTANCE_ID]
         )
 
     def test_helping_message_command_instance_action_remove(self):
         self.check_helping_message_common(
             command_run=["mcl", "instance", "remove", "-h"],
             line_usage="Usage: mcl instance remove [OPTIONS] <INSTANCE_ID>",
-            line_description="Remove a Minecraft instance",
-            messages_option=[helping_message_global_help],
-            messages_argument=["Minecraft instance ID"]
+            line_description=context.HELPING_MESSAGE.INSTANCE.ACTION.REMOVE,
+            messages_option=[context.HELPING_MESSAGE.ROOT.OPTION.HELP],
+            messages_argument=[context.HELPING_MESSAGE.INSTANCE.ARGUMENT.INSTANCE_ID]
         )
 
     def test_helping_message_command_instance_action_install(self):
         self.check_helping_message_common(
             command_run=["mcl", "instance", "install", "-h"],
             line_usage="Usage: mcl instance install [OPTIONS] <VERSION_ID>",
-            line_description="Install a Minecraft version",
-            messages_option=[helping_message_global_help],
-            messages_argument=["Minecraft version ID"]
+            line_description=context.HELPING_MESSAGE.INSTANCE.ACTION.INSTALL,
+            messages_option=[context.HELPING_MESSAGE.ROOT.OPTION.HELP],
+            messages_argument=[context.HELPING_MESSAGE.INSTANCE.ARGUMENT.VERSION_ID]
         )
 
     def test_version_message_root(self):

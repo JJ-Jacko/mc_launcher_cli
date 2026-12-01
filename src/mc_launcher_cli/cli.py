@@ -1,5 +1,3 @@
-"""The Minecraft launcher based on CLI"""
-
 import argparse
 
 from mc_launcher_cli import context
@@ -44,7 +42,7 @@ def create_parser():
     # Root
     parser = CLIArgumentParser(
         prog="mcl",
-        description=__doc__,
+        description=context.HELPING_MESSAGE.ROOT.DESCRIPTION,
         usage="%(prog)s [OPTIONS] <COMMAND>",
     )
     parser.add_argument(
@@ -62,8 +60,8 @@ def create_parser():
     # Java
     parser_java = parser_commands.add_parser(
         "java",
-        help="Manage Java runtime",
-        description="Manage Java runtime",
+        help=context.HELPING_MESSAGE.JAVA.DESCRIPTION,
+        description=context.HELPING_MESSAGE.JAVA.DESCRIPTION,
         usage="%(prog)s [OPTIONS] <ACTION>",
     )
     parser_java.set_defaults(parser_help=parser_java)
@@ -75,8 +73,8 @@ def create_parser():
 
     parser_java_list = parser_java_actions.add_parser(
         "list",
-        help="List Java runtime",
-        description="List Java runtime",
+        help=context.HELPING_MESSAGE.JAVA.ACTION.LIST,
+        description=context.HELPING_MESSAGE.JAVA.ACTION.LIST,
         usage="%(prog)s [OPTIONS]",
     )
     parser_java_list.set_defaults(handler=list_java)
@@ -84,8 +82,8 @@ def create_parser():
     # Instance
     parser_instance = parser_commands.add_parser(
         "instance",
-        help="Manage Minecraft instances",
-        description="Manage Minecraft instances",
+        help=context.HELPING_MESSAGE.INSTANCE.DESCRIPTION,
+        description=context.HELPING_MESSAGE.INSTANCE.DESCRIPTION,
         usage="%(prog)s [OPTIONS] <ACTION>",
     )
     parser_instance.set_defaults(parser_help=parser_instance)
@@ -97,51 +95,51 @@ def create_parser():
 
     parser_instance_list = parser_instance_actions.add_parser(
         "list",
-        help="List Minecraft instances",
-        description="List Minecraft instances",
+        help=context.HELPING_MESSAGE.INSTANCE.ACTION.LIST,
+        description=context.HELPING_MESSAGE.INSTANCE.ACTION.LIST,
         usage="%(prog)s [OPTIONS]",
     )
     parser_instance_list.set_defaults(handler=list_instance)
 
     parser_instance_launch = parser_instance_actions.add_parser(
         "launch",
-        help="Launch a Minecraft instance",
-        description="Launch a Minecraft instance",
+        help=context.HELPING_MESSAGE.INSTANCE.ACTION.LAUNCH,
+        description=context.HELPING_MESSAGE.INSTANCE.ACTION.LAUNCH,
         usage="%(prog)s [OPTIONS] <INSTANCE_ID>",
     )
     parser_instance_launch_arguments = parser_instance_launch.add_argument_group("Arguments")
     parser_instance_launch_arguments.add_argument(
         "instance_id",
         metavar="<INSTANCE_ID>",
-        help="Minecraft instance ID",
+        help=context.HELPING_MESSAGE.INSTANCE.ARGUMENT.INSTANCE_ID,
     )
     parser_instance_launch.set_defaults(handler=launch_instance)
 
     parser_instance_remove = parser_instance_actions.add_parser(
         "remove",
-        help="Remove a Minecraft instance",
-        description="Remove a Minecraft instance",
+        help=context.HELPING_MESSAGE.INSTANCE.ACTION.REMOVE,
+        description=context.HELPING_MESSAGE.INSTANCE.ACTION.REMOVE,
         usage="%(prog)s [OPTIONS] <INSTANCE_ID>",
     )
     parser_instance_remove_arguments = parser_instance_remove.add_argument_group("Arguments")
     parser_instance_remove_arguments.add_argument(
         "instance_id",
         metavar="<INSTANCE_ID>",
-        help="Minecraft instance ID",
+        help=context.HELPING_MESSAGE.INSTANCE.ARGUMENT.INSTANCE_ID,
     )
     parser_instance_remove.set_defaults(handler=remove_instance)
 
     parser_instance_install = parser_instance_actions.add_parser(
         "install",
-        help="Install a Minecraft version",
-        description="Install a Minecraft version",
+        help=context.HELPING_MESSAGE.INSTANCE.ACTION.INSTALL,
+        description=context.HELPING_MESSAGE.INSTANCE.ACTION.INSTALL,
         usage="%(prog)s [OPTIONS] <VERSION_ID>",
     )
     parser_instance_install_arguments = parser_instance_install.add_argument_group("Arguments")
     parser_instance_install_arguments.add_argument(
         "version",
         metavar="<VERSION_ID>",
-        help="Minecraft version ID",
+        help=context.HELPING_MESSAGE.INSTANCE.ARGUMENT.VERSION_ID,
     )
     parser_instance_install.set_defaults(handler=install_instance)
 
