@@ -8,14 +8,24 @@ from mc_launcher_cli.env import init_project_data
 from mc_launcher_cli.env import get_javas
 from mc_launcher_cli.env import get_minecrafts
 from mc_launcher_cli.log import get_logger
+from mc_launcher_cli.service import print_table
 
 
 def list_java(args: argparse.Namespace):
-    print(get_javas())
+    if not (javas := get_javas()):
+        print("No Java runtimes found.")
+        return
+
+    print_table(javas, ("VERSION", "IMPLEMENTOR", "OS_ARCH", "HOME"))
+    ...
 
 
 def list_instance(args: argparse.Namespace):
-    print(get_minecrafts())
+    if not (minecrafts := get_minecrafts()):
+        print("No Minecraft instances found.")
+        return
+
+    print_table(minecrafts, ("ID", "VERSION", "HOME"))
 
 
 def launch_instance(args: argparse.Namespace):
